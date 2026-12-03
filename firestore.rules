@@ -1,11 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
-    match /admins/{uid} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
     match /rooms/{room} {
       allow read: if true;
-      allow create: if admin() && room.matches('^[A-Z0-9 .-]{1,30}$') && request.resource.data.keys().hasOnly(['name']) && request.resource.data.name == room;
+      allow create: if room.matches('^[A-Z0-9 .-]{1,30}$') && request.resource.data.keys().hasOnly(['name']) && request.resource.data.name == room;
       allow update, delete: if false;
     }
     match /bookings/{booking} {
