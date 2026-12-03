@@ -17,7 +17,7 @@ exports.handler = async (event) => {
   const [expiry,mac]=token.split('.');
   if (!expiry || !mac || !/^\d+$/.test(expiry) || Number(expiry)<Date.now() || !same(mac,signature(expiry,password))) return reply(401,{error:'Please enter the site password.'});
   try {
-    if (!getApps().length) initializeApp({credential:cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}'))});
+    if (!getApps().length) { let raw=(process.env.FIREBASE_SERVICE_ACCOUNT || '').trim(); if (raw.startsWith('"type"')) raw='{'+raw; initializeApp({credential:cert(JSON.parse(raw))}); }
     const db=getFirestore();
     if (event.httpMethod==='GET') {
       const date=event.queryStringParameters?.date;
