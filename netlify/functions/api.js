@@ -6,7 +6,7 @@ function signature(value, password) { return crypto.createHmac('sha256', passwor
 function same(a, b) { const x=Buffer.from(a),y=Buffer.from(b); return x.length===y.length && crypto.timingSafeEqual(x,y); }
 exports.handler = async (event) => {
   const password=process.env.SITE_PASSWORD;
-  if (!password || password.length < 12) return reply(503,{error:'Site password is not configured.'});
+  if (!password || password.length < 8) return reply(503,{error:'Site password is not configured.'});
   let body={}; try { body=event.body ? JSON.parse(event.body) : {}; } catch { return reply(400,{error:'Invalid request.'}); }
   if (event.httpMethod==='POST' && body.action==='login') {
     if (typeof body.password !== 'string' || !same(body.password,password)) return reply(401,{error:'Incorrect password.'});
