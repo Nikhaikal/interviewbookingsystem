@@ -39,5 +39,5 @@ exports.handler = async (event) => {
       return reply(200,{ok:true});
     }
     return reply(400,{error:'Unknown action.'});
-  } catch(e) { console.error('Database request failed',e.message);return reply(500,{error:'Database unavailable. Check site configuration.'}); }
+  } catch(e) { console.error('Database request failed',e.message);return reply(500,{error:'Database unavailable. Check the Netlify Firebase service-account configuration.'}); }
 };
